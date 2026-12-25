@@ -1,4 +1,3 @@
-
 package com.retrievalx.backend.config;
 
 import org.springframework.context.annotation.Configuration;
@@ -12,7 +11,10 @@ public class CorsConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
 
         registry.addMapping("/api/**")
-                .allowedOrigins("http://localhost:5173")
+                .allowedOrigins(
+                        "http://localhost:5173",
+                        "https://retrieval-x-blue.vercel.app"
+                )
                 .allowedMethods(
                         "GET",
                         "POST",
