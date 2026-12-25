@@ -6,6 +6,11 @@ import {
   LoaderCircle,
   CheckCircle2,
 } from 'lucide-react'
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV
+    ? 'http://localhost:8080'
+    : 'https://retrievalx.onrender.com')
 
 function DocumentUpload({ onUploadSuccess }) {
   const [file, setFile] = useState(null)
@@ -35,7 +40,7 @@ function DocumentUpload({ onUploadSuccess }) {
       formData.append('file', file)
 
       const response = await fetch(
-        'http://localhost:8080/api/documents/upload',
+     `${API_BASE_URL}/api/documents/upload`,
         {
           method: 'POST',
           body: formData,

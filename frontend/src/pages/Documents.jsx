@@ -4,7 +4,10 @@ import { FileText, RefreshCw, Trash2 } from 'lucide-react'
 import DocumentUpload from '../components/documents/DocumentUpload'
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV
+    ? 'http://localhost:8080'
+    : 'https://retrievalx.onrender.com')
 ).replace(/\/$/, '')
 
 function Documents() {
